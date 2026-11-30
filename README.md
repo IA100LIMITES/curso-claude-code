@@ -16,6 +16,24 @@ No Claude Code (aba Code do app, ou terminal), digite, uma linha por vez:
 
 Para atualizar depois: abra `/plugin`, aba Marketplaces, e escolha "Update marketplace".
 
+### Deu erro "git not found"?
+
+O caminho acima precisa do programa Git no computador, e o Windows não vem com ele. Você tem duas saídas:
+
+**Sem instalar nada:**
+
+1. Nesta página do GitHub, clique em **Code → Download ZIP**.
+2. Extraia o arquivo numa pasta que você não vai apagar, por exemplo `Documentos\curso-claude-code-main`.
+3. No Claude Code, troque o primeiro comando pelo caminho da pasta:
+
+```
+/plugin marketplace add C:\Users\SEU-USUARIO\Documents\curso-claude-code-main
+```
+
+Depois rode o segundo comando normalmente. Para atualizar por este caminho, baixe o ZIP de novo por cima.
+
+**Instalando o Git** (git-scm.com, instalador padrão, tudo "Next"): feche e abra o app, e os dois comandos do começo passam a funcionar, com atualização por um clique.
+
 ## O que vem
 
 | Skill | Para que serve |
