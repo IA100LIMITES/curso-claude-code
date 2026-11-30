@@ -4,35 +4,36 @@ Receitas prontas para o Claude Code montar e entregar projetos para pequenos neg
 
 ## Instalar
 
-No Claude Code (aba Code do app, ou terminal), digite, uma linha por vez:
+Não precisa instalar nenhum programa além do Claude Code.
+
+1. Nesta página do GitHub, clique no botão verde **Code** e depois em **Download ZIP**.
+2. Extraia o arquivo numa pasta que você **não vai apagar**, por exemplo em Documentos. Não deixe em Downloads.
+3. Abra a pasta extraída até enxergar o `README.md` e a pasta `skills`. O Windows costuma criar uma pasta dentro da outra com o mesmo nome; a certa é a de dentro. Copie o caminho dela na barra de endereço do Explorador de Arquivos.
+4. No Claude Code (aba Code do app, ou terminal), digite, uma linha por vez, trocando o caminho pelo que você copiou:
 
 ```
-/plugin marketplace add IA100LIMITES/curso-claude-code
+/plugin marketplace add C:\Users\SEU-USUARIO\Documents\curso-claude-code-main
 ```
 
 ```
 /plugin install curso-claude-code@ia-sem-limites
 ```
 
-Para atualizar depois: abra `/plugin`, aba Marketplaces, e escolha "Update marketplace".
+**Não apague nem mude de lugar a pasta extraída.** O Claude Code continua lendo dela; sem ela, as skills param de carregar.
 
-### Deu erro "git not found"?
+### Atualizar
 
-O caminho acima precisa do programa Git no computador, e o Windows não vem com ele. Você tem duas saídas:
+Baixe o ZIP de novo e extraia no mesmo lugar, substituindo os arquivos. Depois abra `/plugin`, aba Marketplaces, escolha "Update marketplace", e feche e abra o Claude Code.
 
-**Sem instalar nada:**
+### Deu erro?
 
-1. Nesta página do GitHub, clique em **Code → Download ZIP**.
-2. Extraia o arquivo numa pasta que você não vai apagar, por exemplo `Documentos\curso-claude-code-main`.
-3. No Claude Code, troque o primeiro comando pelo caminho da pasta:
+- **"Marketplace file not found"**: o caminho aponta para a pasta de fora. Entre mais um nível, até ver o `README.md`.
+- **"git not found"**: você digitou o endereço do GitHub em vez do caminho da pasta. Use o caminho da pasta.
+- **As skills sumiram ("failed to load")**: a pasta foi apagada ou movida. Extraia o ZIP de novo no mesmo caminho.
 
-```
-/plugin marketplace add C:\Users\SEU-USUARIO\Documents\curso-claude-code-main
-```
+### Já usa o Git?
 
-Depois rode o segundo comando normalmente. Para atualizar por este caminho, baixe o ZIP de novo por cima.
-
-**Instalando o Git** (git-scm.com, instalador padrão, tudo "Next"): feche e abra o app, e os dois comandos do começo passam a funcionar, com atualização por um clique.
+Então pule o ZIP: `/plugin marketplace add IA100LIMITES/curso-claude-code` e depois a segunda linha acima. A atualização passa a ser só o "Update marketplace".
 
 ## O que vem
 
