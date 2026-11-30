@@ -1,0 +1,26 @@
+[
+  {
+    "nome": "anotar_lead",
+    "descricao": "Anota ou atualiza o contato na planilha da empresa. Use uma vez quando souber o nome da pessoa e o que ela quer, e de novo se a situação mudar (por exemplo, quando agendar ou desistir).",
+    "parametros": {
+      "type": "object",
+      "properties": {
+        "nome": { "type": "string", "description": "Nome da pessoa, como ela disse." },
+        "interesse": { "type": "string", "description": "O que ela quer, em poucas palavras." },
+        "situacao": { "type": "string", "enum": ["novo", "interessado", "agendado", "sem interesse"], "description": "Em que ponto a conversa está." },
+        "observacao": { "type": "string", "description": "Qualquer detalhe útil para a equipe. Opcional." }
+      },
+      "required": ["nome", "interesse", "situacao"]
+    },
+    "metodo": "POST",
+    "url": "${SEGREDO_PLANILHA_URL}",
+    "corpo": {
+      "segredo": "${SEGREDO_PLANILHA_SENHA}",
+      "numero": "{numero}",
+      "nome": "{nome}",
+      "interesse": "{interesse}",
+      "situacao": "{situacao}",
+      "observacao": "{observacao}"
+    }
+  }
+]

@@ -1,0 +1,30 @@
+# Um agente por cliente. SLUG e REDE_EVOLUTION vem do .env desta pasta.
+# A porta nao e publicada: so o Evolution, na mesma rede, fala com o agente.
+name: agente-${SLUG}
+services:
+  agente:
+    container_name: agente-${SLUG}
+    image: node:22-alpine
+    restart: always
+    working_dir: /app
+    command: ["node", "agente.mjs"]
+    env_file: .env
+    environment:
+      TZ: America/Sao_Paulo
+    volumes:
+      - ./agente.mjs:/app/agente.mjs:ro
+      - ./config:/config:ro
+      - ./dados:/dados
+    networks:
+      - evolution
+    mem_limit: 256m
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/saude"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+networks:
+  evolution:
+    external: true
+    name: ${REDE_EVOLUTION}

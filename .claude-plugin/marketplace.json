@@ -1,0 +1,11 @@
+{
+  "name": "ia-sem-limites",
+  "owner": { "name": "IA Sem Limites" },
+  "plugins": [
+    {
+      "name": "curso-claude-code",
+      "source": "./",
+      "description": "Skills do Curso completo de Claude Code: agente de WhatsApp, página de negócio local com formulário e painel, conferência antes de entregar, proposta comercial e relatório mensal."
+    }
+  ]
+}

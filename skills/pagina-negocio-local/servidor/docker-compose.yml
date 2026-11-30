@@ -1,0 +1,47 @@
+# Um site por cliente. As variaveis vem do .env desta pasta.
+# A porta nao e publicada: quem recebe a visita e o roteador que ja vem na VPS
+# (Traefik), que tambem pede e renova o cadeado (HTTPS) sozinho.
+name: site-${SLUG}
+services:
+  site:
+    container_name: site-${SLUG}
+    image: node:22-alpine
+    restart: always
+    working_dir: /app
+    command: ["node", "site.mjs"]
+    env_file: .env
+    environment:
+      TZ: America/Sao_Paulo
+    volumes:
+      - ./site.mjs:/app/site.mjs:ro
+      - ./site:/site:ro
+      - ./dados:/dados
+      # Pasta de dados do agente de WhatsApp, so para leitura (o painel conta as conversas).
+      - ${DADOS_AGENTE:-./sem-agente}:/agente:ro
+    networks:
+      - rede
+    mem_limit: 128m
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/saude"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=${REDE}"
+      - "traefik.http.services.site-${SLUG}.loadbalancer.server.port=3000"
+      # Com cadeado.
+      - "traefik.http.routers.site-${SLUG}.rule=Host(`${DOMINIO}`)"
+      - "traefik.http.routers.site-${SLUG}.entrypoints=websecure"
+      - "traefik.http.routers.site-${SLUG}.tls.certresolver=${RESOLVEDOR:-le}"
+      # Sem cadeado: manda para o endereco com cadeado.
+      - "traefik.http.routers.site-${SLUG}-http.rule=Host(`${DOMINIO}`)"
+      - "traefik.http.routers.site-${SLUG}-http.entrypoints=web"
+      - "traefik.http.routers.site-${SLUG}-http.middlewares=site-${SLUG}-https"
+      - "traefik.http.middlewares.site-${SLUG}-https.redirectscheme.scheme=https"
+      - "traefik.http.middlewares.site-${SLUG}-https.redirectscheme.permanent=true"
+
+networks:
+  rede:
+    external: true
+    name: ${REDE}

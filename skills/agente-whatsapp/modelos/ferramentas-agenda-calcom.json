@@ -1,0 +1,58 @@
+[
+  {
+    "nome": "ver_horarios",
+    "descricao": "Consulta os horários livres da agenda da empresa. Use ANTES de oferecer qualquer horário. Datas no formato AAAA-MM-DD, no máximo 3 dias por consulta. Ofereça à pessoa no máximo três opções.",
+    "parametros": {
+      "type": "object",
+      "properties": {
+        "de": { "type": "string", "description": "Primeiro dia, AAAA-MM-DD." },
+        "ate": { "type": "string", "description": "Último dia, AAAA-MM-DD. Pode ser igual a \"de\"." }
+      },
+      "required": ["de", "ate"]
+    },
+    "metodo": "GET",
+    "url": "https://api.cal.com/v2/slots",
+    "cabecalhos": {
+      "Authorization": "Bearer ${SEGREDO_CALCOM_CHAVE}",
+      "cal-api-version": "2024-09-04"
+    },
+    "consulta": {
+      "eventTypeId": "${SEGREDO_CALCOM_EVENTO}",
+      "start": "{de}",
+      "end": "{ate}",
+      "timeZone": "America/Sao_Paulo",
+      "format": "range"
+    }
+  },
+  {
+    "nome": "agendar",
+    "descricao": "Reserva um horário que ver_horarios devolveu, para a pessoa com quem você está falando. Só chame depois que ela escolheu o horário E passou o nome completo e o e-mail. Use o campo \"start\" exatamente como veio de ver_horarios.",
+    "parametros": {
+      "type": "object",
+      "properties": {
+        "inicio": { "type": "string", "description": "O \"start\" do horário escolhido, exatamente como veio de ver_horarios." },
+        "nome": { "type": "string", "description": "Nome completo da pessoa." },
+        "email": { "type": "string", "description": "E-mail da pessoa, como ela escreveu." }
+      },
+      "required": ["inicio", "nome", "email"]
+    },
+    "metodo": "POST",
+    "url": "https://api.cal.com/v2/bookings",
+    "cabecalhos": {
+      "Authorization": "Bearer ${SEGREDO_CALCOM_CHAVE}",
+      "cal-api-version": "2026-02-25"
+    },
+    "corpo": {
+      "start": "{inicio}",
+      "eventTypeId": "${SEGREDO_CALCOM_EVENTO}",
+      "attendee": {
+        "name": "{nome}",
+        "email": "{email}",
+        "timeZone": "America/Sao_Paulo",
+        "language": "pt-BR",
+        "phoneNumber": "+{numero}"
+      }
+    },
+    "avisar_dono": "Novo agendamento feito pelo agente: {nome}, {inicio}. WhatsApp: {numero}."
+  }
+]
