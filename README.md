@@ -47,6 +47,10 @@ Então pule o ZIP: `/plugin marketplace add IA100LIMITES/curso-claude-code` e de
 
 Você não precisa chamar pelo nome: peça o trabalho ("coloque o agente da clínica no ar no WhatsApp") e o Claude Code reconhece a skill. Para chamar direto: `/curso-claude-code:agente-whatsapp`.
 
+## Extras do módulo Indo além
+
+A pasta `extras` traz os arquivos de apoio do módulo opcional: a trava do arquivo de segredos, o revisor de texto, o arquivo de avaliações em lote, os comandos úteis e o modelo de `.gitignore`. Não são skills; você copia para o projeto o que quiser. Comece pelo `extras/LEIA.md`.
+
 ## Antes de usar
 
 - Leia o `SKILL.md` de cada skill. É texto comum e diz o que ela faz no seu computador e no servidor.

@@ -1,0 +1,3 @@
+# O .bat precisa do fim de linha do Windows; o .sh, do fim de linha do Mac.
+*.bat -text
+*.sh text eol=lf

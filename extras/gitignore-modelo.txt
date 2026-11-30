@@ -1,0 +1,40 @@
+# Modelo para projeto de cliente.
+# Copie para a pasta do projeto e mude o nome do arquivo para .gitignore
+# (com o ponto na frente e sem ".txt"). Tudo o que está listado aqui NÃO sobe para o GitHub.
+
+# Segredos: chaves, senhas, tokens
+.env
+.env.*
+*.env
+!exemplo.env
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+*senha*
+*credenciais*
+credentials*.json
+
+# Dados de pessoas: contatos do formulário, conversas do WhatsApp, planilhas exportadas
+dados/
+conversas/
+contatos*.json
+contatos*.csv
+leads*.csv
+avaliacoes*.csv
+*.sqlite
+*.db
+
+# Cópias de segurança e exportações, que costumam carregar os dois acima
+*.zip
+*.bak
+backup*/
+
+# Configuração pessoal do Claude Code neste computador
+.claude/settings.local.json
+
+# Lixo do sistema e de ferramentas
+node_modules/
+.DS_Store
+Thumbs.db
+desktop.ini
