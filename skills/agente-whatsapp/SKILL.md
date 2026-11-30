@@ -71,9 +71,9 @@ A rede que aparecer é a `REDE_EVOLUTION` (na VPS da HostGator: `n8n-traefik_app
 
 ## Passo 3 — Entrevista do negócio e o prompt
 
-Faça a entrevista de `referencia/entrevista.md`, uma pergunta por vez. Com as respostas, escreva dois arquivos locais numa pasta `agente-<slug>/config/`:
+Se a pasta do cliente já tem `conhecimento.md` e `CLAUDE.md` (feitos na entrevista do cliente), leia os dois e pergunte só o que faltar. Senão, faça a entrevista de `referencia/entrevista.md`, uma pergunta por vez. Com as respostas, escreva dois arquivos locais numa pasta `agente-<slug>/config/`:
 
-- `prompt.md`: a partir de `referencia/prompt-modelo.md`. Quem é, tom, o que faz, o que nunca faz, quando chama um humano.
+- `prompt.md`: a partir de `referencia/prompt-modelo.md`. Quem é, tom, o que faz, o que nunca faz, quando chama um humano. Se o ramo for clínica, pizzaria ou delivery, salão, academia ou oficina, parta do modelo do ramo em `nichos/` (leia `nichos/LEIA.md`); onde o dono disse diferente do modelo, vale o que o dono disse.
 - `conhecimento.md`: os fatos do negócio (serviços, preços, horário, endereço, formas de pagamento, perguntas frequentes). Só o que a pessoa disse. O que ela não souber, deixe de fora; o agente foi instruído a não inventar.
 
 Mostre os dois à pessoa em linguagem simples e peça um "pode ser" antes de subir.

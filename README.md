@@ -42,14 +42,18 @@ Então pule o ZIP: `/plugin marketplace add IA100LIMITES/curso-claude-code` e de
 | `agente-whatsapp` | Monta um atendente no WhatsApp de um negócio, numa VPS, com modo de teste, passagem para humano e ferramentas (planilha, agenda). |
 | `pagina-negocio-local` | Cria a página de um negócio com formulário e painel de contatos, e coloca no ar com endereço próprio e cadeado. |
 | `conferencia-antes-de-entregar` | Confere página, formulário, painel e agente antes da entrega. |
+| `entrevista-do-cliente` | Faz a entrevista do negócio e escreve os arquivos de base do projeto (CLAUDE.md, conhecimento e pendências), com cuidados para cinco ramos. |
+| `diagnostico-do-negocio` | Olha a presença pública de um negócio e diz qual serviço oferecer primeiro, com o que foi visto e o que falta confirmar. |
 | `proposta-comercial` | Escreve a proposta de uma página, com instalação e mensalidade separadas. |
 | `relatorio-mensal` | Monta o relatório do mês para o cliente, só com números medidos. |
 
 Você não precisa chamar pelo nome: peça o trabalho ("coloque o agente da clínica no ar no WhatsApp") e o Claude Code reconhece a skill. Para chamar direto: `/curso-claude-code:agente-whatsapp`.
 
-## Extras do módulo Indo além
+## Extras
 
-A pasta `extras` traz os arquivos de apoio do módulo opcional: a trava do arquivo de segredos, o revisor de texto, o arquivo de avaliações em lote, os comandos úteis e o modelo de `.gitignore`. Não são skills; você copia para o projeto o que quiser. Comece pelo `extras/LEIA.md`.
+A skill de WhatsApp traz modelos de atendente para cinco ramos (clínica, pizzaria e delivery, salão, academia e oficina), na pasta `nichos` dela.
+
+A pasta `extras` traz a pasta-modelo de projeto de cliente e os arquivos de apoio do módulo opcional Indo além: a trava do arquivo de segredos, o revisor de texto, o arquivo de avaliações em lote, os comandos úteis e o modelo de `.gitignore`. Não são skills; você copia para o projeto o que quiser. Comece pelo `extras/LEIA.md`.
 
 ## Antes de usar
 
