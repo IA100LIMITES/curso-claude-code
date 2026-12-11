@@ -26,13 +26,13 @@
   },
   {
     "nome": "agendar",
-    "descricao": "Reserva um horário que ver_horarios devolveu, para a pessoa com quem você está falando. Só chame depois que ela escolheu o horário E passou o nome completo e o e-mail. Use o campo \"start\" exatamente como veio de ver_horarios.",
+    "descricao": "Reserva um horário que ver_horarios devolveu, para a pessoa com quem você está falando. Só chame depois que ela escolheu o horário E escreveu o nome completo e o e-mail nesta conversa. Se ela ainda não escreveu o e-mail, pergunte e espere: nunca invente um e-mail. Copie o campo \"start\" inteiro, com o fuso no fim, exatamente como veio de ver_horarios.",
     "parametros": {
       "type": "object",
       "properties": {
-        "inicio": { "type": "string", "description": "O \"start\" do horário escolhido, exatamente como veio de ver_horarios." },
+        "inicio": { "type": "string", "description": "O \"start\" do horário escolhido, copiado inteiro de ver_horarios, com o fuso no fim. Exemplo: 2026-12-14T15:00:00.000-03:00.", "formato": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?[+-]\\d{2}:\\d{2}$" },
         "nome": { "type": "string", "description": "Nome completo da pessoa." },
-        "email": { "type": "string", "description": "E-mail da pessoa, como ela escreveu." }
+        "email": { "type": "string", "description": "E-mail da pessoa, como ela escreveu nesta conversa.", "do_cliente": true }
       },
       "required": ["inicio", "nome", "email"]
     },

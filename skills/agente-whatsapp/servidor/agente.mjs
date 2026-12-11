@@ -249,7 +249,7 @@ async function conversarGemini(sistema, turnos, ferramentas, executar) {
     generationConfig: { temperature: 0.6, maxOutputTokens: 1500 },
   };
   if (ferramentas.length) {
-    corpo.tools = [{ functionDeclarations: ferramentas.map((f) => ({ name: f.nome, description: f.descricao, parameters: f.parametros })) }];
+    corpo.tools = [{ functionDeclarations: ferramentas.map((f) => ({ name: f.nome, description: f.descricao, parameters: f.paraIA })) }];
   }
   for (let rodada = 0; rodada <= MAX_RODADAS; rodada++) {
     const json = await postIA(`${base}/models/${encodeURIComponent(modelo)}:generateContent`, { 'x-goog-api-key': CFG.iaChave }, corpo);
@@ -276,7 +276,7 @@ async function conversarCompativel(sistema, turnos, ferramentas, executar) {
   const messages = [{ role: 'system', content: sistema }, ...turnos.map((t) => ({ role: t.lado, content: t.texto }))];
   const corpo = { model: CFG.modelo, temperature: 0.6, max_tokens: 1500, messages };
   if (ferramentas.length) {
-    corpo.tools = ferramentas.map((f) => ({ type: 'function', function: { name: f.nome, description: f.descricao, parameters: f.parametros } }));
+    corpo.tools = ferramentas.map((f) => ({ type: 'function', function: { name: f.nome, description: f.descricao, parameters: f.paraIA } }));
   }
   for (let rodada = 0; rodada <= MAX_RODADAS; rodada++) {
     const json = await postIA(`${base}/chat/completions`, { authorization: `Bearer ${CFG.iaChave}` }, corpo);
@@ -320,6 +320,12 @@ async function perguntarIA(sistema, turnos, ferramentas = [], executar = async (
 //   ${SEGREDO_X}    vira a variavel SEGREDO_X do .env (a chave nunca fica neste arquivo
 //                   e o modelo nunca a ve)
 // Sem "corpo", um POST manda os campos do modelo mais numero e nome_contato.
+//
+// Duas travas opcionais em cada parametro, conferidas aqui antes da chamada (o modelo
+// nao as ve). Existem porque modelo pequeno "completa" o que falta:
+//   "formato": "expressao regular"   o valor precisa bater, senao a chamada nao sai
+//   "do_cliente": true               o valor precisa estar escrito numa mensagem do cliente
+//                                    (use em e-mail, CPF, codigo de pedido: o que nao se inventa)
 
 const NOME_FERRAMENTA = /^[a-z][a-z0-9_]{1,40}$/;
 
@@ -340,8 +346,25 @@ async function lerFerramentas() {
     const ok = f && NOME_FERRAMENTA.test(f.nome || '') && /^https?:\/\//.test(urlReal) && f.descricao;
     if (!ok) log('ferramenta ignorada (nome invalido, sem descricao, ou url vazia; confira o segredo no .env):', f?.nome);
     return ok;
-  }).map((f) => ({ ...f, parametros: f.parametros || { type: 'object', properties: {} } }));
+  }).map((f) => {
+    const parametros = f.parametros || { type: 'object', properties: {} };
+    return { ...f, parametros, paraIA: semTravas(parametros) };
+  });
 }
+
+// O que vai para o modelo e JSON Schema puro: as travas ficam so aqui.
+function semTravas(esquema) {
+  if (Array.isArray(esquema)) return esquema.map(semTravas);
+  if (!esquema || typeof esquema !== 'object') return esquema;
+  const saida = {};
+  for (const [k, v] of Object.entries(esquema)) {
+    if (k === 'formato' || k === 'do_cliente') continue;
+    saida[k] = semTravas(v);
+  }
+  return saida;
+}
+
+const semAcento = (t) => String(t ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
 
 function preencher(modelo, valores, { paraUrl = false } = {}) {
   if (typeof modelo === 'string') {
@@ -378,6 +401,29 @@ function criarExecutor(ferramentas, conversa) {
     if (!f) return { ok: false, erro: `ferramenta "${nome}" nao existe` };
     const faltando = (f.parametros.required || []).filter((c) => args[c] === undefined || args[c] === '');
     if (faltando.length) return { ok: false, erro: `faltou informar: ${faltando.join(', ')}` };
+
+    // Travas: formato do valor, e dado que so vale se o cliente escreveu.
+    const ditoPeloCliente = semAcento(conversa.mensagens.filter((m) => m.papel === 'cliente').map((m) => m.texto).join('\n'));
+    for (const [campo, def] of Object.entries(f.parametros.properties || {})) {
+      const valor = args[campo];
+      if (valor === undefined || valor === '' || !def) continue;
+      if (def.formato) {
+        let bate = true;
+        try {
+          bate = new RegExp(def.formato).test(String(valor));
+        } catch {
+          log('ferramenta', nome, `formato invalido no campo ${campo}, ignorado`);
+        }
+        if (!bate) {
+          log('ferramenta', nome, `recusada (${campo} fora do formato)`);
+          return { ok: false, erro: `"${campo}" esta fora do formato esperado. ${def.description || ''} Corrija e chame de novo.` };
+        }
+      }
+      if (def.do_cliente && !ditoPeloCliente.includes(semAcento(valor))) {
+        log('ferramenta', nome, `recusada (${campo} nao veio do cliente)`);
+        return { ok: false, erro: `"${campo}" nao foi escrito pelo cliente nesta conversa. Nao invente: pergunte ao cliente e so chame de novo depois que ele responder.` };
+      }
+    }
 
     const agora = new Date();
     const valores = {

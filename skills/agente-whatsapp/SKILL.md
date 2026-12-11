@@ -159,6 +159,18 @@ O agente pode **fazer** coisas no meio da conversa: anotar numa planilha, consul
 - Sem `corpo`, um POST envia os campos do modelo mais `numero` e `nome_contato`.
 - Se a chamada falha, o agente diz ao cliente que vai confirmar com a equipe e passa a conversa para o dono. Ele não mostra erro técnico.
 
+**Duas travas, para o dado que não se inventa.** Modelo pequeno completa o que falta: no ensaio de 11/12/2026 ele reservou com um e-mail que o cliente não tinha passado e mandou o horário sem o fuso. Pedir no prompt não bastou. Cada parâmetro aceita duas chaves que o programa confere antes de fazer a chamada (o modelo não as vê):
+
+```json
+"inicio": { "type": "string", "formato": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?[+-]\\d{2}:\\d{2}$" },
+"email":  { "type": "string", "do_cliente": true }
+```
+
+- `"formato"`: expressão regular. Se o valor não bate, a chamada não sai.
+- `"do_cliente": true`: o valor precisa estar escrito numa mensagem do cliente, nesta conversa. Use em e-mail, CPF, código de pedido.
+- Recusada, a ferramenta devolve o motivo ao modelo, que corrige ou pergunta ao cliente. No log aparece `ferramenta <nome> recusada (...)`. O modelo `ferramentas-agenda-calcom.json` já vem com as duas.
+- Ao escrever uma ferramenta nova que grava em outro sistema, ponha `do_cliente` em todo campo que identifica a pessoa.
+
 **Modelos prontos** em `modelos/`:
 
 | Arquivo | Para quê | O que a pessoa precisa fazer |
